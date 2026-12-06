@@ -1,8 +1,8 @@
 package com.po.services.impl;
 
 import com.po.config.SapApiClient;
-import com.po.dtos.PoReceiptDto;
 import com.po.dtos.PoRespDto;
+import com.po.dtos.dashboard.DashboardDto;
 import com.po.entities.*;
 import com.po.mappers.*;
 import com.po.repositories.*;
@@ -12,7 +12,11 @@ import org.springframework.stereotype.Service;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -57,19 +61,6 @@ public class PoServiceImpl implements PoService {
 
                 }
         );
-        System.out.println(respJson);
-        System.out.println(respObj);
-        System.out.println(respObj.PO_DATA());
-        System.out.println(respObj.HISTORY());
-        System.out.println(respObj.PO_ITMS());
-        System.out.println(respObj.MATERIAL());
-        System.out.println(respObj.PAYMNT());
-        System.out.println(respObj.PLANT());
-        System.out.println(respObj.RCPT());
-        System.out.println(respObj.SCHEDULE());
-        System.out.println(respObj.PO_STATE());
-        System.out.println(respObj.STORE());
-        System.out.println(respObj.VENDOR());
 
         List<PoDetail> poDetails = poDetailRepo.saveAll(poMapper.toEntityList(respObj.PO_DATA()));
         List<PoHistory> histories = historyRepo.saveAll(historyMapper.toEntityList(respObj.HISTORY()));
@@ -82,5 +73,20 @@ public class PoServiceImpl implements PoService {
         List<PoState> states = stateRepo.saveAll(stateMapper.toEntityList(respObj.PO_STATE()));
         List<Storage> storages = storageRepo.saveAll(storageMapper.toEntityList(respObj.STORE()));
         List<Vendor> vendors = vendorRepo.saveAll(vendorMapper.toEntityList(respObj.VENDOR()));
+
+    }
+
+    @Override
+    public DashboardDto getDashboardData() throws Exception {
+        LocalDateTime fromDate = LocalDate.now().minusDays(30).atStartOfDay();
+        Map<String, Long> poStats = new HashMap<>();
+        Map<String, Long> itemStats = new HashMap<>();
+        poDetailRepo.getPoCountByState(fromDate)
+                .forEach(row -> poStats.put((String) row[0], (Long) row[1]));
+        itemRepo.getItemCountByState(fromDate)
+                .forEach(row -> itemStats.put((String) row[0], (Long) row[1]));
+
+        return new DashboardDto(poStats, itemStats);
+
     }
 }
