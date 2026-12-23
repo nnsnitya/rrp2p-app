@@ -15,14 +15,14 @@ import { FileText, LayoutDashboard, PanelLeftClose, PanelLeftOpen, Settings, Use
 const SideBar = ({ collapsed, toggleSidebar }) => {
 
     const menus = [
-        { title: "Dashboard", icon: LayoutDashboard },
-        { title: "Profile", icon: User },
-        { title: "Order", icon: FileText },
-        { title: "Settings", icon: Settings }
+        { title: "Dashboard", icon: LayoutDashboard, path: "/" },
+        { title: "Profile", icon: User, path: "/profile" },
+        { title: "Order", icon: FileText, path: "/order" },
+        { title: "Settings", icon: Settings, path: "/settings" }
     ];
-    const [activeMenu, setActiveMenu] = useState("Dashboard")
+    // const [activeMenu, setActiveMenu] = useState("Dashboard")
 
-    const [isOpen, setIsOpen] = useState(true);
+    // const [isOpen, setIsOpen] = useState(true);
 
     return (
         <div className={`sidebar ${collapsed ? "collapsed" : ""}`}>
@@ -35,18 +35,15 @@ const SideBar = ({ collapsed, toggleSidebar }) => {
                 </button>
             </div>
             <Nav vertical>
-                {menus.map((menu, index) => {
+                {menus.map((menu) => {
                     const Icon = menu.icon;
 
                     return (
-                        <NavItem key={index}>
-                            <NavLink href="#" title={collapsed ? menu.title : ""}
-                                active={activeMenu === menu.title}
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    setActiveMenu(menu.title);
-                                }}
-                            >
+                        <NavItem key={menu.path}>
+                            <NavLink tag={ReactLink} to={menu.path} title={collapsed ? menu.title : ""}
+                                className={({ isActive }) =>
+                                    isActive ? "active" : ""
+                                }>
                                 <Icon size={20} />
                                 {!collapsed && (
                                     <span>{menu.title}</span>

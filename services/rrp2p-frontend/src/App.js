@@ -5,6 +5,9 @@ import About from './pages/About';
 import Contactus from './pages/Contactus';
 import Services from './pages/Services';
 import Dashboard from './pages/Dashboard';
+import SearchPo from './pages/SearchPo';
+import ProfilePage from './pages/ProfilePage';
+import SettingsPage from './pages/SettingsPage';
 
 function App() {
   return (
@@ -13,6 +16,9 @@ function App() {
         {/* <ToastContainer position='bottom-right' /> */}
         <Routes>
           <Route path='/' element={<Dashboard />} />
+          <Route path='/order' element={<SearchPo />} />
+          <Route path='/profile' element={<ProfilePage />} />
+          <Route path='/settings' element={<SettingsPage />} />
           {/* <Route path='/login' element={<Login />} /> */}
 
           {/* <Route path='/signup' element={<Signup />} /> */}
