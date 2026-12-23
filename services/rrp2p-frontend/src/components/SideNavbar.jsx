@@ -20,6 +20,7 @@ const SideBar = ({ collapsed, toggleSidebar }) => {
         { title: "Order", icon: FileText },
         { title: "Settings", icon: Settings }
     ];
+    const [activeMenu, setActiveMenu] = useState("Dashboard")
 
     const [isOpen, setIsOpen] = useState(true);
 
@@ -39,7 +40,13 @@ const SideBar = ({ collapsed, toggleSidebar }) => {
 
                     return (
                         <NavItem key={index}>
-                            <NavLink href="#" title={collapsed ? menu.title : ""}>
+                            <NavLink href="#" title={collapsed ? menu.title : ""}
+                                active={activeMenu === menu.title}
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    setActiveMenu(menu.title);
+                                }}
+                            >
                                 <Icon size={20} />
                                 {!collapsed && (
                                     <span>{menu.title}</span>

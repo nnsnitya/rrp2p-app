@@ -12,3 +12,17 @@
     top: 0px;
     z-index: 1000;
 }
+
+.sidebar .nav-link.active {
+    background-color: #0d6efd;
+    color: white;
+    border-radius: 6px;
+}
+
+.sidebar .nav-link {
+    color: #333;
+}
+
+.sidebar .nav-link.active svg {
+    color: white;
+}
