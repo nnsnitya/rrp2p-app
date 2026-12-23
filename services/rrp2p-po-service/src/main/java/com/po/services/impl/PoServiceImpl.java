@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -85,8 +86,9 @@ public class PoServiceImpl implements PoService {
                 .forEach(row -> poStats.put((String) row[0], (Long) row[1]));
         itemRepo.getItemCountByState(fromDate)
                 .forEach(row -> itemStats.put((String) row[0], (Long) row[1]));
-
-        return new DashboardDto(poStats, itemStats);
+        return new DashboardDto(poStats, itemStats,
+                poStats.values().stream().mapToLong(Long::longValue).sum(),
+                itemStats.values().stream().mapToLong(Long::longValue).sum());
 
     }
 }
