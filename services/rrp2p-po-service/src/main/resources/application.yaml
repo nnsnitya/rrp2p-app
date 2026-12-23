@@ -19,3 +19,9 @@ sap:
 app:
   cron:
     schedule: 0 0/30 * * * *
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
