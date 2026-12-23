@@ -1,10 +1,10 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import Home from './pages/Home';
 import About from './pages/About';
 import Contactus from './pages/Contactus';
 import Services from './pages/Services';
+import Dashboard from './pages/Dashboard';
 
 function App() {
   return (
@@ -12,7 +12,7 @@ function App() {
       <BrowserRouter>
         {/* <ToastContainer position='bottom-right' /> */}
         <Routes>
-          <Route path='/' element={<Home />} />
+          <Route path='/' element={<Dashboard />} />
           {/* <Route path='/login' element={<Login />} /> */}
 
           {/* <Route path='/signup' element={<Signup />} /> */}
