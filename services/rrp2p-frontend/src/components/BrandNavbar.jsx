@@ -21,7 +21,7 @@ const BrandNavbar = () => {
                 <Collapse isOpen={isOpen} navbar>
                     <Nav className="me-auto" navbar>
                         <NavItem>
-                            <NavLink tag={ReactLink} to="/">Dashboard</NavLink>
+                            <NavLink tag={ReactLink} to="/">Home</NavLink>
                         </NavItem>
                         <NavItem>
                             <NavLink tag={ReactLink} to="/about">About</NavLink>
