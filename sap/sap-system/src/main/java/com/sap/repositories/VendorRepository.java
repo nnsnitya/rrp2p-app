@@ -1,7 +1,6 @@
 package com.sap.repositories;
 
-import com.sap.entities.Storage;
-import com.sap.entities.Vendor;
+import com.model.entity.Vendor;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

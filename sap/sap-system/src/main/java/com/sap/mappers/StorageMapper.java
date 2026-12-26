@@ -1,7 +1,7 @@
 package com.sap.mappers;
 
+import com.model.entity.Storage;
 import com.sap.dtos.StorageDto;
-import com.sap.entities.Storage;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

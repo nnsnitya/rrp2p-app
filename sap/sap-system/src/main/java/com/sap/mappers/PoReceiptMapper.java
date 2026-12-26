@@ -1,7 +1,7 @@
 package com.sap.mappers;
 
+import com.model.entity.PoReceipt;
 import com.sap.dtos.PoReceiptDto;
-import com.sap.entities.PoReceipt;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

@@ -1,7 +1,7 @@
 package com.sap.mappers;
 
+import com.model.entity.PoPayment;
 import com.sap.dtos.PoPaymentDto;
-import com.sap.entities.PoPayment;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

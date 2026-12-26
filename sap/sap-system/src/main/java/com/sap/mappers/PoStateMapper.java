@@ -1,7 +1,7 @@
 package com.sap.mappers;
 
+import com.model.entity.PoState;
 import com.sap.dtos.PoStateDto;
-import com.sap.entities.PoState;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

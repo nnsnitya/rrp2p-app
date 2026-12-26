@@ -1,7 +1,7 @@
 package com.sap.mappers;
 
+import com.model.entity.Vendor;
 import com.sap.dtos.VendorDto;
-import com.sap.entities.Vendor;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

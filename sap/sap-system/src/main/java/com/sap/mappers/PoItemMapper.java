@@ -1,7 +1,7 @@
 package com.sap.mappers;
 
+import com.model.entity.PoItem;
 import com.sap.dtos.PoItemDto;
-import com.sap.entities.PoItem;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
