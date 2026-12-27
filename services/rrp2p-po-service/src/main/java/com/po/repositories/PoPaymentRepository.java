@@ -1,6 +1,6 @@
 package com.po.repositories;
 
-import com.po.entities.PoPayment;
+import com.model.entity.PoPayment;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

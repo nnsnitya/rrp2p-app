@@ -1,7 +1,7 @@
 package com.po.mappers;
 
+import com.model.entity.PoHistory;
 import com.po.dtos.PoHistoryDto;
-import com.po.entities.PoHistory;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

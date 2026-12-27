@@ -1,6 +1,6 @@
 package com.po.repositories;
 
-import com.po.entities.PoReceipt;
+import com.model.entity.PoReceipt;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

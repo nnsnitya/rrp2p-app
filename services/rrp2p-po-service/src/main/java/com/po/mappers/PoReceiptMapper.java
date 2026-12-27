@@ -1,7 +1,7 @@
 package com.po.mappers;
 
+import com.model.entity.PoReceipt;
 import com.po.dtos.PoReceiptDto;
-import com.po.entities.PoReceipt;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

@@ -1,7 +1,7 @@
 package com.po.mappers;
 
+import com.model.entity.PoSchedule;
 import com.po.dtos.PoScheduleDto;
-import com.po.entities.PoSchedule;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

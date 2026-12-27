@@ -1,7 +1,7 @@
 package com.po.mappers;
 
+import com.model.entity.Storage;
 import com.po.dtos.StorageDto;
-import com.po.entities.Storage;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

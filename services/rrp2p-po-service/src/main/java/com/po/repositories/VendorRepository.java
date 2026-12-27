@@ -1,6 +1,6 @@
 package com.po.repositories;
 
-import com.po.entities.Vendor;
+import com.model.entity.Vendor;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

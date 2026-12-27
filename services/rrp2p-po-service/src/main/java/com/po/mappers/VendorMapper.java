@@ -1,7 +1,7 @@
 package com.po.mappers;
 
+import com.model.entity.Vendor;
 import com.po.dtos.VendorDto;
-import com.po.entities.Vendor;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
